@@ -8,18 +8,21 @@ package ca.sheridancollege.project;
 /**
  * A class that models each Player in the game. Players have an identifier, which should be unique.
  * @author dancye, 2018
+ * @author bojican, 2026  
  */
 public abstract class Player 
 {
     private String playerID; //the unique ID for this player
+    private Hand hand; //the player's hand
     
     /**
      * A constructor that allows you to set the player's unique ID
      * @param name the unique ID to assign to this player.
      */
-    public Player(String name)
+    public Player(String name, Hand hand)
     {
         playerID= name;
+        this.hand = hand;
     }
     
     /**
