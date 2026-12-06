@@ -9,24 +9,30 @@ package ca.sheridancollege.project;
  * @author anthb
  */
 public class PlayingCard extends Card {
+
+//    Private enum variables
     private Suit suit;
     private Value value;
-    
-public PlayingCard(Suit suit, Value value){
-    this.suit = suit;
-    this.value = value;
-}
 
-public Value getValue(){
-    return value;
-}
+//    Constructor
+    public PlayingCard(Suit suit, Value value) {
+        this.suit = suit;
+        this.value = value;
+    }
 
-public Suit getSuit(){
-    return suit;
-}
+//    Getting a playing card's value
+    public Value getValue() {
+        return value;
+    }
 
-@Override
-public String toString(){
-    return "Playing Card [suit=' + suit + ', value =' + value";   
-}
+//    Getting a playing cards suit
+    public Suit getSuit() {
+        return suit;
+    }
+
+//    Overriding the inherited toString method to print a playing card
+    @Override
+    public String toString() {
+        return "Playing Card [suit=" + suit + ", value =" + value;
+    }
 }
