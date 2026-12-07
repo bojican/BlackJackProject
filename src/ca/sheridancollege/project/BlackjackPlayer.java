@@ -8,22 +8,38 @@ package ca.sheridancollege.project;
  *
  * @author anthb
  */
-public class BlackjackPlayer extends Player{
-    
-    public BlackjackPlayer(String playerName, Hand hand){
+public class BlackjackPlayer extends Player {
+
+    private boolean standing = false;
+
+    public BlackjackPlayer(String playerName, Hand hand) {
         super(playerName, hand);
     }
-    
-    public void hit(){
-        
+
+    public void hit(Deck deck) {
+        getHand().addCard(deck.dealCard());
+    }
+
+    public void stand() {
+        standing = true;
     }
     
-    public void stand(){
-        
+    public boolean getStanding(){
+        return standing;
     }
     
-    @Override
-    public void play(){
-        
+    public void setStanding(boolean standing){
+        standing = false;
     }
+
+//    @Override
+//    public void play(Deck deck) {
+//        for (int i = 0; i < getHand().showCards().size(); i++) {
+//            System.out.println(getHand().showCards().get(i));
+//        }
+//        System.out.println(getHand().calculateHandValue());
+//        System.out.println("Would you like to hit or stand?");
+//        int decision = Scanner.nextInt();
+
+//    }
 }

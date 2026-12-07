@@ -15,7 +15,8 @@ public class Hand extends GroupOfCards {
         super(handSize);
     }
 
-//    Calculating the total value of cards in hand
+//   Calculating the total value of cards in hand
+//    Handling whether an Ace should count for 1 or 11
     public int calculateHandValue() {
         int totalValue = 0;
         int numAces = 0;
@@ -90,5 +91,9 @@ public class Hand extends GroupOfCards {
         } else {
             return false;
         }
+    }
+    
+    public void clearHand(){
+        showCards().clear();
     }
 }

@@ -11,6 +11,7 @@ import java.util.ArrayList;
  * The class that models your game. You should create a more specific
  * child of this class and instantiate the methods given.
  * @author dancye, 2018
+ * @author anthb, 2026
  */
 public abstract class Game 
 {
@@ -57,7 +58,7 @@ public abstract class Game
      * When the game is over, use this method to declare and display a winning
      * player.
      */
-    public abstract void declareWinner();
+    public abstract int declareWinner();
 
    
     

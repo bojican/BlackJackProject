@@ -8,14 +8,30 @@ package ca.sheridancollege.project;
  *
  * @author anthb
  */
-public class Deck extends GroupOfCards{
-    public Deck(int handSize)
-    {
-        super(handSize);
+public class Deck extends GroupOfCards {
+
+//    Constructor
+    public Deck() {
+//        Adding 52 cards to deck to start
+        super(52);
+//        Looping through the suits and values for the cards
+        for (Suit suit : Suit.values()) {
+            for (Value value : Value.values()) {
+//                Creating a PlayingCard with the appropriate suit and value
+                PlayingCard card = new PlayingCard(suit, value);
+//                Adding cards to the Deck's ArrayList
+                addCard(card);
+            }
+        }
+        shuffle();
     }
-    
-//    public Card dealCard(){
-//        
-//        return;
-//    }
+
+//    Method to deal a card from the deck 
+    public Card dealCard() {
+        if (!showCards().isEmpty()) {
+            Card card = showCards().remove((0));
+            return card;
+        }
+        return null;
+    }
 }

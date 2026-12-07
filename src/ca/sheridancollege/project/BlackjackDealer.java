@@ -8,19 +8,21 @@ package ca.sheridancollege.project;
  *
  * @author anthb
  */
-public class BlackjackDealer extends Player{
+public class BlackjackDealer extends Player {
 
-    public BlackjackDealer(String dealerName, Hand hand)    
-    {
+//    Constructor
+    public BlackjackDealer(String dealerName, Hand hand) {
         super(dealerName, hand);
     }
 
-    public void revealHand(){
-
+//    Reveals the dealer's hand when they begin their turn
+    public void revealHand() {
+        System.out.println(getHand().showCards());
     }
 
-    @Override
-    public void play(){
-
+    public void playTurn(Deck deck) {
+        while (getHand().calculateHandValue() < 17) {
+            getHand().addCard(deck.dealCard());
+        }
     }
 }
