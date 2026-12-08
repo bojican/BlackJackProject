@@ -13,7 +13,7 @@ import java.util.Collections;
  * once. The group of cards has a maximum size attribute which is flexible for reuse.
  *
  * @author dancye
- * @author anthb, 2026
+ * @modifier anthb, 2026
  */
 public class GroupOfCards {
 
@@ -54,8 +54,9 @@ public class GroupOfCards {
     }
 
     /**
-     * @param card card added to the group of cards
      * Add a card to the group of cards
+     *
+     * @param card card added to the group of cards
      */
     public void addCard(Card card) {
         cards.add(card);

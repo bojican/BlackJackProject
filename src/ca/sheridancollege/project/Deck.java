@@ -23,10 +23,15 @@ public class Deck extends GroupOfCards {
                 addCard(card);
             }
         }
+//        Shuffling the cards in the deck
         shuffle();
     }
 
-//    Method to deal a card from the deck 
+    /**
+     * Method to deal a card from the deck
+     *
+     * @return card that is being dealt
+     */
     public Card dealCard() {
         if (!showCards().isEmpty()) {
             Card card = showCards().remove((0));

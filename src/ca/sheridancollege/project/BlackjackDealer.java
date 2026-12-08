@@ -10,7 +10,12 @@ package ca.sheridancollege.project;
  */
 public class BlackjackDealer extends Player {
 
-//    Constructor
+    /**
+     * A constructor that allows you to set the player's unique ID
+     *
+     * @param dealerName the unique ID to assign to this player.
+     * @param hand the dealer's hand for the card game
+     */
     public BlackjackDealer(String dealerName, Hand hand) {
         super(dealerName, hand);
     }
@@ -20,6 +25,11 @@ public class BlackjackDealer extends Player {
         System.out.println(getHand().showCards());
     }
 
+    /**
+     * Plays the dealer's turn The dealer adds cards to their hand until the value in their hand is above 17
+     *
+     * @param deck so the dealer can draw cards from deck to hand
+     */
     public void playTurn(Deck deck) {
         while (getHand().calculateHandValue() < 17) {
             getHand().addCard(deck.dealCard());

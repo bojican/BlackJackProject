@@ -10,18 +10,28 @@ package ca.sheridancollege.project;
  */
 public class Hand extends GroupOfCards {
 
-//    Hand constructor 
+    /**
+     * Hand constructor
+     *
+     * @param handSize the maximum number of cards that can be held in the hand
+     */
     public Hand(int handSize) {
         super(handSize);
     }
 
-//   Calculating the total value of cards in hand
-//    Handling whether an Ace should count for 1 or 11
+    /**
+     * Calculating the total value of cards in hand and handling whether an Ace should count for 1 or 11
+     *
+     * @return the total value for blackjack of the cards in the hand
+     */
     public int calculateHandValue() {
+//        variables to hold the total to be returned later and the number of aces in hand
         int totalValue = 0;
         int numAces = 0;
+//        Creating PlayingCard and Value instances
         Value cardValue;
         PlayingCard card;
+//        Assigning a Value to each card in the hand
         for (int i = 0; i < showCards().size(); i++) {
             card = (PlayingCard) showCards().get(i);
             cardValue = card.getValue();
@@ -62,16 +72,22 @@ public class Hand extends GroupOfCards {
                     break;
             }
         }
-        if(totalValue > 21){
-            if(numAces > 0){
-                totalValue-=10;
+
+//        If the player's hand total is above 21 and they have one or more aces then the ace is counted as 10 instead of 11
+        if (totalValue > 21) {
+            if (numAces > 0) {
+                totalValue -= 10;
                 numAces--;
             }
         }
         return totalValue;
     }
 
-//    Checking if the player has busted
+    /**
+     * Checking if the player has busted
+     *
+     * @return whether the player has busted or not
+     */
     public boolean busted() {
         if (calculateHandValue() > 21) {
             return true;
@@ -80,7 +96,11 @@ public class Hand extends GroupOfCards {
         }
     }
 
-//    Checking if the player has a blackjack from their initial hand
+    /**
+     * Checking if the player has a blackjack from their initial hand
+     *
+     * @return whether the player has an initial blackjack
+     */
     public boolean isBlackjack() {
         if (getSize() == 2) {
             if (calculateHandValue() == 21) {
@@ -92,8 +112,9 @@ public class Hand extends GroupOfCards {
             return false;
         }
     }
-    
-    public void clearHand(){
+
+    //Emptying the player's hand of whatever cards remain
+    public void clearHand() {
         showCards().clear();
     }
 }

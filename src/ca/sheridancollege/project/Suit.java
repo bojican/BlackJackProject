@@ -5,6 +5,7 @@
 package ca.sheridancollege.project;
 
 /**
+ * Taken from Week 4 - Class Diagrams and Basic Concepts (SLATE)
  *
  * @author anthb
  */
