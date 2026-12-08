@@ -102,7 +102,7 @@ public class Hand extends GroupOfCards {
      * @return whether the player has an initial blackjack
      */
     public boolean isBlackjack() {
-        if (getSize() == 2) {
+        if (showCards().size() == 2) {
             if (calculateHandValue() == 21) {
                 return true;
             } else {
