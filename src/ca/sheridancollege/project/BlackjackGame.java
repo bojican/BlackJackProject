@@ -86,7 +86,7 @@ public class BlackjackGame extends Game {
 //    Closing the input and ending the game and showing the player their final score
     public void endGame() {
         System.out.println("The game is over!");
-        System.out.println("Your final score is: " + score);
+        System.out.println(player.getPlayerID()+" final score is: " + score);
         input.close();
     }
 
