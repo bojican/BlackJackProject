@@ -22,7 +22,9 @@ public class BlackjackDealer extends Player {
 
 //    Reveals the dealer's hand when they begin their turn
     public void revealHand() {
-        System.out.println(getHand().showCards());
+        for (int i = 0; i < getHand().showCards().size(); i++) {
+            System.out.println("Dealer's " + (i + 1) + " card is: " + getHand().showCards().get(i));
+        }
     }
 
     /**
@@ -32,6 +34,7 @@ public class BlackjackDealer extends Player {
      */
     public void playTurn(Deck deck) {
         while (getHand().calculateHandValue() < 17) {
+            System.out.println("The dealer hits!");
             getHand().addCard(deck.dealCard());
         }
     }
