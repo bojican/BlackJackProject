@@ -86,7 +86,7 @@ public class BlackjackGame extends Game {
 //    Closing the input and ending the game and showing the player their final score
     public void endGame() {
         System.out.println("The game is over!");
-        System.out.println(player.getPlayerID()+" final score is: " + score);
+        System.out.println(player.getPlayerID() + " final score is: " + score);
         input.close();
     }
 
@@ -119,6 +119,7 @@ public class BlackjackGame extends Game {
             }
             System.out.println("The value of your cards in hand is: " + player.getHand().calculateHandValue());
             dealer.revealHand();
+            System.out.println("The value of the dealer's cards in hand is: " + dealer.getHand().calculateHandValue());
 
 //            Handling scoring for the initial blackjack
             int result = declareWinner();
@@ -167,6 +168,7 @@ public class BlackjackGame extends Game {
 
 //                Revealing dealer's initial hand
                 dealer.revealHand();
+                System.out.println("The value of the dealer's cards in hand is: " + dealer.getHand().calculateHandValue());
 
 //                Dealer turn (hitting until 17+)
                 dealer.playTurn(deck);
