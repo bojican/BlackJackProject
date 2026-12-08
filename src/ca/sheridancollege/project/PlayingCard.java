@@ -50,6 +50,6 @@ public class PlayingCard extends Card {
      */
     @Override
     public String toString() {
-        return "Playing Card [suit=" + suit + ", value =" + value;
+        return "Playing Card [suit = " + suit + ", value = " + value + "]";
     }
 }
